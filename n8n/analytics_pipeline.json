@@ -1,0 +1,63 @@
+{
+  "name": "AutoTune AI Studio - Daily Analytics Loop (IST)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 22 * * *"
+            }
+          ]
+        }
+      },
+      "id": "node-analytics-trigger",
+      "name": "Daily 10:00 PM IST Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/analytics/collect",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "node-collect-stats",
+      "name": "Collect YouTube Analytics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://host.docker.internal:8000/api/analytics?insights=true",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "node-gemini-insights",
+      "name": "Generate Gemini Strategy Insights",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Daily 10:00 PM IST Trigger": {
+      "main": [[{"node": "Collect YouTube Analytics", "type": "main", "index": 0}]]
+    },
+    "Collect YouTube Analytics": {
+      "main": [[{"node": "Generate Gemini Strategy Insights", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1"
+  },
+  "active": false
+}

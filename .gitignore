@@ -1,0 +1,65 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+.secret_key
+database/.secret_key
+client_secret*.json
+token*.json
+youtube_token*.json
+credentials.json
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Generated outputs & local runtime data
+outputs/music/*
+!outputs/music/.gitkeep
+outputs/posters/*
+!outputs/posters/.gitkeep
+outputs/videos/*
+!outputs/videos/.gitkeep
+outputs/thumbnails/*
+!outputs/thumbnails/.gitkeep
+database/*.db
+database/*.db-*
+!database/.gitkeep
+logs/*.log
+!logs/.gitkeep
+
+# Local AI models (large files)
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
